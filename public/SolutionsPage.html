@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Lukas McCain - Solutions</title>
+    <!-- TODO: finalize the description once the page copy is settled (shown in search results) -->
+    <meta name="description"
+          content="Database, data, and cloud solutions for businesses in the Ohio Valley and Pittsburgh region from Lukas McCain."/>
+    <meta name="theme-color" content="#14213D"/>
+    <link href="/css/site.css" rel="stylesheet"/>
+    <link id="page-stylesheet" href="/css/SolutionsStyle.css" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body id="wrapper" data-barba="wrapper">
+<!-- Header Section (shared across pages; Barba only swaps <main>, so keep this markup identical on every page) -->
+<header>
+    <nav class="navigation-bar" aria-label="Main">
+        <a class="nav-bar-item" href="/index.html">Home</a>
+        <a class="nav-bar-item" href="/ExperiencePage.html">Experience</a>
+        <a class="nav-bar-item" href="/SolutionsPage.html">Solutions</a>
+        <a class="nav-bar-item" href="/ContactPage.html">Contact</a>
+    </nav>
+</header>
+
+<!--
+    SOLUTIONS PAGE: boilerplate
+    Goal: business solutions for the Ohio Valley / Pittsburgh region.
+    Everything marked TODO is draft copy or a placeholder to replace. The service cards are drafted from the
+    skills on the resume; add, remove or rename them to match what you actually want to offer.
+    Ideas for later sections: who you work with (small businesses, nonprofits, …), pricing/engagement models,
+    case studies, testimonials, FAQ.
+-->
+<main data-barba="container" data-barba-namespace="solutions-page">
+    <div class="mx-auto max-w-6xl px-5 py-10 sm:px-8 lg:py-16">
+
+        <!-- Hero -->
+        <header class="solutions-hero" data-reveal>
+            <span class="eyebrow-pill">
+                <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/>
+                    <circle cx="12" cy="10" r="2.5"/>
+                </svg>
+                Ohio Valley &amp; Pittsburgh
+            </span>
+
+            <h1 class="mt-5 max-w-3xl text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+                Data &amp; infrastructure solutions for
+                <span class="text-[color:var(--primary)]">local businesses</span>
+            </h1>
+
+            <!-- TODO: replace with your own pitch -->
+            <p class="mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+                Enterprise-grade database and data experience, applied to businesses right here in the region. From keeping
+                your databases healthy to turning your data into reporting you can act on.
+            </p>
+
+            <div class="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:gap-4">
+                <a class="cta-button cta-button--primary" href="/ContactPage.html">Start a Conversation</a>
+                <a class="cta-button cta-button--secondary" href="#services">Explore Services</a>
+            </div>
+        </header>
+
+        <!-- Services -->
+        <section id="services" class="mt-20 scroll-mt-24" aria-labelledby="services-heading" data-reveal>
+            <h2 id="services-heading" class="section-heading"><span class="section-index">01</span>Services</h2>
+
+            <!-- TODO: confirm which services to offer and rewrite each description in your own words -->
+            <ul class="grid gap-4 sm:grid-cols-2 sm:gap-5">
+                <li class="solution-card panel" data-reveal-item>
+                    <span class="solution-card__icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <ellipse cx="12" cy="5" rx="8" ry="3"/>
+                            <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/>
+                            <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/>
+                        </svg>
+                    </span>
+                    <h3 class="solution-card__title">Database Health &amp; Administration</h3>
+                    <p class="solution-card__text">
+                        Setup, tuning, backups and ongoing care for your databases, so they stay fast, secure and available.
+                    </p>
+                </li>
+                <li class="solution-card panel" data-reveal-item>
+                    <span class="solution-card__icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 3v18h18"/>
+                            <path d="m7 15 4-4 3 3 5-6"/>
+                        </svg>
+                    </span>
+                    <h3 class="solution-card__title">Data Pipelines &amp; Reporting</h3>
+                    <p class="solution-card__text">
+                        Bring data from the tools you already use into one place and turn it into dashboards and reports.
+                    </p>
+                </li>
+                <li class="solution-card panel" data-reveal-item>
+                    <span class="solution-card__icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7z"/>
+                        </svg>
+                    </span>
+                    <h3 class="solution-card__title">Cloud Setup &amp; Migration</h3>
+                    <p class="solution-card__text">
+                        Plan and move workloads to the cloud, or tidy up an existing AWS setup for cost and reliability.
+                    </p>
+                </li>
+                <li class="solution-card panel" data-reveal-item>
+                    <span class="solution-card__icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 12h4l3-8 4 16 3-8h4"/>
+                        </svg>
+                    </span>
+                    <h3 class="solution-card__title">Monitoring &amp; Automation</h3>
+                    <p class="solution-card__text">
+                        Alerts and dashboards that catch problems early, plus scripts that take repetitive work off your plate.
+                    </p>
+                </li>
+            </ul>
+        </section>
+
+        <!-- How it works -->
+        <section class="mt-20" aria-labelledby="process-heading" data-reveal>
+            <h2 id="process-heading" class="section-heading"><span class="section-index">02</span>How It Works</h2>
+
+            <!-- TODO: adjust the steps to match how you want to run engagements -->
+            <ol class="steps">
+                <li class="step" data-reveal-item>
+                    <span class="step__number">1</span>
+                    <h3 class="step__title">Free Consultation</h3>
+                    <p class="step__text">We talk through where your business is today and what you need.</p>
+                </li>
+                <li class="step" data-reveal-item>
+                    <span class="step__number">2</span>
+                    <h3 class="step__title">Plan &amp; Proposal</h3>
+                    <p class="step__text">You get a clear plan with scope, timeline and cost before any work starts.</p>
+                </li>
+                <li class="step" data-reveal-item>
+                    <span class="step__number">3</span>
+                    <h3 class="step__title">Build &amp; Support</h3>
+                    <p class="step__text">I deliver the solution and stay available for ongoing support.</p>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Service area -->
+        <section class="mt-20" aria-labelledby="area-heading" data-reveal>
+            <h2 id="area-heading" class="section-heading"><span class="section-index">03</span>Service Area</h2>
+
+            <div class="panel grid gap-6 p-6 sm:p-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+                <div>
+                    <h3 class="text-2xl font-bold text-white">Proudly serving the Ohio Valley &amp; Pittsburgh region</h3>
+                    <!-- TODO: say whether you work on-site, remotely, or both, and confirm the areas listed -->
+                    <p class="mt-3 max-w-xl leading-relaxed text-slate-300">
+                        Local businesses get someone who knows the area and can meet in person.
+                    </p>
+                    <ul class="area-list mt-5" aria-label="Areas served">
+                        <li>Pittsburgh, PA</li>
+                        <li>Wheeling, WV</li>
+                        <li>Ohio Valley</li>
+                        <!-- TODO: add or remove towns/counties -->
+                    </ul>
+                </div>
+                <div class="area-badge" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/>
+                        <circle cx="12" cy="10" r="2.5"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to action -->
+        <section class="cta-banner mt-20" aria-labelledby="cta-heading" data-reveal>
+            <h2 id="cta-heading" class="text-3xl font-black tracking-tight text-white sm:text-4xl">Have a project in mind?</h2>
+            <!-- TODO: tweak the call to action -->
+            <p class="mt-3 max-w-xl text-slate-300">Let's talk about what your business needs. No pressure, no jargon.</p>
+            <a class="cta-button cta-button--primary mt-8" href="/ContactPage.html">Get in Touch</a>
+        </section>
+    </div>
+</main>
+
+<script type="module" src="/src/main.js"></script>
+<!-- Loaded on every page so the Experience page's Lottie animation works after a client-side (Barba) navigation -->
+<script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.3.0/dist/dotlottie-wc.js" type="module"></script>
+</body>
+</html>

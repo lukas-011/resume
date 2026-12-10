@@ -1,0 +1,203 @@
+/* Solutions-page-only styles. Shared tokens, nav, buttons, panels and section headings live in site.css. */
+
+/*********************************************************************************************/
+/* Hero */
+
+.eyebrow-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.9rem 0.35rem 0.7rem;
+    border-radius: 9999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--primary);
+    background-color: rgba(252, 163, 17, 0.1);
+    border: 1px solid rgba(252, 163, 17, 0.35);
+}
+
+/*********************************************************************************************/
+/* Service cards (shared .panel gives the cursor spotlight) */
+
+.solution-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.75rem;
+    transition: transform 0.25s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.solution-card:hover {
+    transform: translateY(-4px);
+}
+
+.solution-card__icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.9rem;
+    color: var(--accent);
+    background: linear-gradient(145deg, #FFC24D, var(--primary));
+    box-shadow: 0 8px 20px -8px rgba(252, 163, 17, 0.6);
+    transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+
+.solution-card:hover .solution-card__icon {
+    transform: rotate(-8deg) scale(1.08);
+}
+
+.solution-card__icon svg {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.solution-card__title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #FFFFFF;
+}
+
+.solution-card__text {
+    line-height: 1.65;
+    color: #CBD5E1;
+}
+
+/*********************************************************************************************/
+/* How it works: numbered steps joined by a line (horizontal from md up) */
+
+.steps {
+    position: relative;
+    display: grid;
+    gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+    .steps {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* connector line behind the numbers */
+    .steps::before {
+        content: "";
+        position: absolute;
+        top: 1.5rem;
+        left: 1.5rem;
+        right: 1.5rem;
+        height: 2px;
+        background: linear-gradient(to right, var(--primary), rgba(252, 163, 17, 0.15));
+    }
+}
+
+.step {
+    position: relative;
+}
+
+.step__number {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 9999px;
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: var(--accent);
+    background-color: var(--primary);
+    box-shadow: 0 0 0 6px var(--accent), 0 0 0 7px rgba(252, 163, 17, 0.35);
+}
+
+.step__title {
+    margin-top: 1rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #FFFFFF;
+}
+
+.step__text {
+    margin-top: 0.35rem;
+    line-height: 1.6;
+    color: #CBD5E1;
+}
+
+/*********************************************************************************************/
+/* Service area */
+
+.area-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.area-list li {
+    padding: 0.3rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary);
+    background-color: rgba(252, 163, 17, 0.1);
+    border: 1px solid rgba(252, 163, 17, 0.3);
+}
+
+.area-badge {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .area-badge {
+        display: grid;
+        place-items: center;
+        width: 8rem;
+        height: 8rem;
+        border-radius: 9999px;
+        color: var(--primary);
+        background: radial-gradient(circle, rgba(252, 163, 17, 0.18), transparent 70%);
+        border: 1px solid rgba(252, 163, 17, 0.25);
+    }
+
+    .area-badge svg {
+        width: 3.5rem;
+        height: 3.5rem;
+        animation: area-bob 2.4s ease-in-out infinite;
+    }
+}
+
+@keyframes area-bob {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+/*********************************************************************************************/
+/* Closing call to action */
+
+.cta-banner {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem 1.5rem;
+    border-radius: 1.75rem;
+    text-align: center;
+    border: 1px solid rgba(252, 163, 17, 0.3);
+    background:
+        radial-gradient(40rem 20rem at 50% 0%, rgba(252, 163, 17, 0.2), transparent 70%),
+        linear-gradient(160deg, rgba(61, 74, 115, 0.6), rgba(20, 33, 61, 0.9));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .solution-card:hover,
+    .solution-card:hover .solution-card__icon {
+        transform: none;
+    }
+
+    .area-badge svg {
+        animation: none;
+    }
+}

@@ -8,7 +8,8 @@ gsap.registerPlugin(ScrollTrigger);
  *
  * - [data-reveal] blocks already on screen rise in together (staggered) after a page transition.
  * - Blocks further down rise in as they are scrolled into view (ScrollTrigger, once).
- * - Inside a revealed block, bullet points slide in one by one and [data-count] numbers count up.
+ * - Inside a revealed block, bullet points and [data-reveal-item] elements slide in one by one, and
+ *   [data-count] numbers count up.
  *
  * Call killReveals() before swapping pages so old ScrollTriggers don't fire against hidden content.
  */
@@ -52,7 +53,7 @@ function animateBlock(block, delay = 0) {
         { autoAlpha: 1, y: 0, scale: 1, duration: 0.8, ease: 'power3.out', delay, clearProps: 'transform,opacity,visibility' });
 
     // Bullet points and stat tiles follow the block in, one by one
-    const items = block.querySelectorAll('.bullet-list li, .stat-tile, .timeline-item, .tag, .skill-domain');
+    const items = block.querySelectorAll('.bullet-list li, .stat-tile, .timeline-item, .tag, .skill-domain, [data-reveal-item]');
     if (items.length) {
         gsap.fromTo(items,
             { autoAlpha: 0, x: -12 },

@@ -22,6 +22,7 @@ import { initSpotlight } from './spotlight.js';
 const stylesheets = {
     'hero-page': '/css/HomepageStyle.css',
     'experience-page': '/css/ExperienceStyle.css',
+    'solutions-page': '/css/SolutionsStyle.css',
     'contact-page': '/css/ContactStyle.css',
 };
 
@@ -30,6 +31,7 @@ const pageTitles = {
     '': 'Home',
     'index.html': 'Home',
     'ExperiencePage.html': 'Experience',
+    'SolutionsPage.html': 'Solutions',
     'ContactPage.html': 'Contact',
 };
 
