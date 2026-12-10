@@ -271,6 +271,61 @@
 
                     <div class="space-y-8">
                         <article class="panel p-6 sm:p-8">
+                            <h3 class="entry-title">Shopify-to-Snowflake ELT Pipeline <span class="entry-subtitle">Snowflake Administration &amp; dbt</span></h3>
+
+                            <dl class="tech-list">
+                                    <div>
+                                        <dt>Stack</dt>
+                                        <dd><span class="tag">Snowflake</span><span class="tag">dbt</span><span class="tag">Apache Airflow</span><span class="tag">SQL</span></dd>
+                                    </div>
+                            </dl>
+
+                            <h4 class="description-heading">Highlights</h4>
+                            <ul class="bullet-list">
+                                    <li>Stood up and administered a production-style <strong>Snowflake environment</strong> for an end-to-end ELT pipeline: configured <strong>key-pair (RSA) authentication</strong>, designated dedicated <strong>virtual warehouses</strong>, and organized <strong>databases and schemas</strong> (raw landing schema separated from transformed marts).</li>
+                                    <li>Built and managed the database objects and load layer feeding Snowflake, including table provisioning and schema design for raw Shopify order/product data, ensuring clean separation between raw and transformed layers.</li>
+                                    <li>Orchestrated ingestion and transformation with <strong>Apache Airflow</strong> and <strong>dbt</strong>, modeling raw Snowflake data into staging views and mart tables, with <strong>dbt tests</strong> enforcing data quality.</li>
+                                    <li>Applied SQL and Snowflake system views to validate pipeline health and troubleshoot load/transform issues end-to-end.</li>
+                            </ul>
+                        </article>
+
+                        <article class="panel p-6 sm:p-8">
+                            <h3 class="entry-title">Kubernetes-Based MySQL High Availability System with Kafka Streaming</h3>
+
+                            <dl class="tech-list">
+                                    <div>
+                                        <dt>Stack</dt>
+                                        <dd><span class="tag">Kubernetes</span><span class="tag">MySQL</span><span class="tag">Python</span><span class="tag">Apache Kafka</span><span class="tag">Prometheus</span><span class="tag">Grafana</span></dd>
+                                    </div>
+                            </dl>
+
+                            <h4 class="description-heading">Highlights</h4>
+                            <ul class="bullet-list">
+                                    <li>Designed and deployed a fault-tolerant <strong>MySQL</strong> architecture on <strong>Kubernetes</strong> using StatefulSets and persistent volumes.</li>
+                                    <li>Built a custom <strong>Python-based proxy</strong> to automate primary/replica failover and ensure continuous database availability.</li>
+                                    <li>Implemented a <strong>Kafka-based streaming pipeline</strong> to collect and distribute real-time database operational telemetry (uptime, failover events, health metrics).</li>
+                                    <li>Integrated <strong>Prometheus and Grafana</strong> dashboards to create curated operational monitoring views for system performance analysis.</li>
+                            </ul>
+                        </article>
+
+                        <article class="panel p-6 sm:p-8">
+                            <h3 class="entry-title">Oracle 19c Data Guard Lab</h3>
+
+                            <dl class="tech-list">
+                                    <div>
+                                        <dt>Stack</dt>
+                                        <dd><span class="tag">Oracle 19c</span><span class="tag">Active Data Guard</span><span class="tag">RMAN</span></dd>
+                                    </div>
+                            </dl>
+
+                            <h4 class="description-heading">Highlights</h4>
+                            <ul class="bullet-list">
+                                    <li>Implemented a high-availability Oracle 19c environment with physical, snapshot, and Active Data Guard standby configurations.</li>
+                                    <li>Executed RMAN duplication, broker-driven switchovers, and failovers while documenting operational runbooks and observability procedures.</li>
+                            </ul>
+                        </article>
+
+                        <article class="panel p-6 sm:p-8">
                             <div class="entry">
                                 <div>
                                     <h3 class="entry-title">Portfolio Website (This one)</h3>

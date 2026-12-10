@@ -52,7 +52,7 @@ function animateBlock(block, delay = 0) {
         { autoAlpha: 1, y: 0, scale: 1, duration: 0.8, ease: 'power3.out', delay, clearProps: 'transform,opacity,visibility' });
 
     // Bullet points and stat tiles follow the block in, one by one
-    const items = block.querySelectorAll('.bullet-list li, .stat-tile, .timeline-item, .tag');
+    const items = block.querySelectorAll('.bullet-list li, .stat-tile, .timeline-item, .tag, .skill-domain');
     if (items.length) {
         gsap.fromTo(items,
             { autoAlpha: 0, x: -12 },

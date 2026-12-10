@@ -440,6 +440,21 @@
 }
 
 /* Numbers called out inside bullet text */
+/* Key terms bolded in bullets (matches the resume's emphasis) */
+.bullet-list strong:not(.metric) {
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+/* Secondary line under a project title, e.g. "Snowflake Administration & dbt" */
+.entry-subtitle {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
 .metric {
     font-weight: 800;
     color: #FFFFFF;

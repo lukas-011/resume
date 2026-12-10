@@ -12,52 +12,77 @@
 }
 
 /*********************************************************************************************/
-/* Key skill cards (white so every brand logo stays legible, including AWS's dark wordmark) */
+/* Key skills: one card per discipline (uses the shared .panel card + cursor spotlight from site.css) */
 
-.skill-card {
+.skill-domain {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    padding: 1.5rem 1rem;
-    border-radius: 1.25rem;
-    background-color: #FFFFFF;
-    color: var(--accent);
-    box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.5);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    gap: 0.9rem;
+    padding: 1.5rem;
+    transition: transform 0.25s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.skill-card img {
-    width: auto;
-    height: 4rem;
-    max-width: min(100%, 8rem); /* keeps wide wordmarks (Oracle) in proportion with the square logos */
-    object-fit: contain;
-}
-
-.skill-card span {
-    font-size: 0.9rem;
-    font-weight: 700;
-    text-align: center;
-}
-
-.skill-card:hover {
+.skill-domain:hover {
     transform: translateY(-4px);
-    box-shadow: 0 0 0 3px var(--primary), 0 16px 32px -12px rgba(252, 163, 17, 0.5);
 }
 
-@media (min-width: 640px) {
-    .skill-card {
-        padding: 2rem 1rem;
-    }
+.skill-domain__icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.85rem;
+    color: var(--accent);
+    background: linear-gradient(145deg, #FFC24D, var(--primary));
+    box-shadow: 0 8px 20px -8px rgba(252, 163, 17, 0.6);
+    transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
 
-    .skill-card img {
-        height: 5rem;
-    }
+.skill-domain:hover .skill-domain__icon {
+    transform: rotate(-8deg) scale(1.08);
+}
+
+.skill-domain__icon svg {
+    width: 1.4rem;
+    height: 1.4rem;
+}
+
+.skill-domain__title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #FFFFFF;
+}
+
+.skill-domain__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.skill-chip {
+    padding: 0.25rem 0.7rem;
+    border-radius: 9999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #E2E8F0;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.skill-domain:hover .skill-chip {
+    border-color: rgba(252, 163, 17, 0.3);
+}
+
+.skill-chip:hover {
+    color: var(--accent);
+    background-color: var(--primary);
+    border-color: var(--primary);
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .skill-card:hover,
+    .skill-domain:hover,
+    .skill-domain:hover .skill-domain__icon,
     .hero-photo:hover img {
         transform: none;
     }
