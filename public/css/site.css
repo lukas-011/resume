@@ -1,0 +1,401 @@
+/* Shared site styles, loaded by every page via a <link> in <head>.
+ * Barba never swaps <head>, so this file stays active across client-side navigation. Page-specific
+ * styles live in the per-page stylesheet (#page-stylesheet) that src/main.js swaps per namespace.
+ * Layout is mostly Tailwind utility classes in the HTML; this file holds tokens and reusable components.
+ */
+
+/* Default (Light Mode) Theme */
+:root {
+    --primary: #FCA311;
+    --accent: #14213D;
+    --secondary-accent: #3D4A73;
+    --bg: #FFFFFF;
+    --secondary-bg: #E5E5E5;
+    --text: #14213D;
+    --secondary-text: #E5E5E5;
+    --tertiary-text: #FCA311;
+    --secondary-buttons: #1F1F1F;
+}
+
+/* Dark Mode Theme */
+[data-theme="dark"] {
+    --primary: #FCA311;
+    --accent: #14213D;
+    --secondary-accent: #3D4A73;
+    --bg: #000000;
+    --secondary-bg: #1F1F1F;
+    --text: #FFFFFF;
+    --secondary-text: #E5E5E5;
+    --tertiary-text: #FCA311;
+    --secondary-buttons: #1F1F1F;
+}
+
+/*********************************************************************************************/
+/* Base */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip; /* keeps the page-transition overlay from causing sideways scroll */
+    color: #FFFFFF;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background:
+        radial-gradient(60rem 30rem at 85% -10%, rgba(252, 163, 17, 0.14), transparent 60%),
+        radial-gradient(40rem 30rem at -10% 110%, rgba(61, 74, 115, 0.55), transparent 60%),
+        var(--accent);
+    background-attachment: fixed;
+}
+
+:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+/*********************************************************************************************/
+/* Navigation (identical markup on every page; Barba keeps whichever copy loaded first) */
+
+body > header { /* the site header only, not <header> elements inside page content */
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: rgba(20, 33, 61, 0.75);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.navigation-bar {
+    position: relative; /* positioning context for the bubble */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem;
+    max-width: 72rem;
+    height: 4rem;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.navigation-bar .nav-bar-item {
+    position: relative;
+    z-index: 1; /* above the bubble */
+    color: rgba(255, 255, 255, 0.8);
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.navigation-bar .nav-bar-item:hover {
+    color: var(--primary);
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Current page (aria-current is set by src/navBubble.js, which also moves the bubble behind it) */
+.navigation-bar .nav-bar-item[aria-current="page"] {
+    color: var(--primary);
+}
+
+.navigation-bar .nav-bar-item[aria-current="page"]:hover {
+    background-color: transparent; /* the bubble already highlights it */
+}
+
+/* Glossy highlight pill that warps between links; size and position are driven by GSAP */
+.nav-bubble {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    visibility: hidden; /* shown by GSAP once it has been placed */
+    border-radius: 9999px;
+    pointer-events: none;
+    transform-origin: 50% 50%;
+    background:
+        radial-gradient(120% 160% at 30% 15%, rgba(255, 255, 255, 0.16), transparent 45%),
+        rgba(252, 163, 17, 0.22);
+    box-shadow:
+        inset 0 0 0 1px rgba(252, 163, 17, 0.45),
+        inset 0 -6px 12px -6px rgba(252, 163, 17, 0.35),
+        0 0 18px -2px rgba(252, 163, 17, 0.35);
+    will-change: transform, width;
+}
+
+@media (min-width: 640px) {
+    .navigation-bar {
+        justify-content: flex-end;
+        padding: 0 2rem;
+    }
+
+    .navigation-bar .nav-bar-item {
+        font-size: 1rem;
+        padding: 0.5rem 1.25rem;
+    }
+}
+
+/*********************************************************************************************/
+/* Buttons */
+
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem; /* comfortable touch target */
+    padding: 0 1.75rem;
+    border-radius: 9999px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.cta-button--primary {
+    background-color: var(--primary);
+    color: var(--accent);
+    box-shadow: 0 8px 24px -8px rgba(252, 163, 17, 0.6);
+}
+
+.cta-button--primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -8px rgba(252, 163, 17, 0.75);
+}
+
+.cta-button--secondary {
+    color: #FFFFFF;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+.cta-button--secondary:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.cta-button:active {
+    transform: translateY(0);
+}
+
+/*********************************************************************************************/
+/* Social links */
+
+.social-link {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--primary);
+    transition: transform 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.social-link svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: currentColor;
+}
+
+.social-link:hover {
+    transform: translateY(-2px);
+    background-color: #FFFFFF;
+}
+
+.social-link--linkedin:hover { color: #0A66C2; }
+.social-link--youtube:hover  { color: #FF0000; }
+.social-link--github:hover   { color: #181717; }
+
+/*********************************************************************************************/
+/* Surfaces and text helpers */
+
+/* Frosted dark card used for content blocks */
+.panel {
+    position: relative;
+    isolation: isolate; /* keeps the spotlight layer (z-index: -1) above the background, below the content */
+    border-radius: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.04);
+    box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.6);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Cursor spotlight: src/spotlight.js keeps --spot-x / --spot-y on the pointer */
+.panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(28rem circle at var(--spot-x, 50%) var(--spot-y, 50%),
+        rgba(252, 163, 17, 0.11), transparent 60%);
+    transition: opacity 0.3s ease;
+}
+
+.panel:hover {
+    border-color: rgba(252, 163, 17, 0.3);
+    box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(252, 163, 17, 0.08);
+}
+
+.panel:hover::before {
+    opacity: 1;
+}
+
+/* Section title with an orange rule trailing off to the right */
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #FFFFFF;
+}
+
+/* Small numbered label before a section title ("01", "02", …) */
+.section-index {
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--primary);
+    padding: 0.2rem 0.55rem;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(252, 163, 17, 0.35);
+    background-color: rgba(252, 163, 17, 0.08);
+}
+
+.section-heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--primary), transparent);
+}
+
+@media (min-width: 640px) {
+    .section-heading {
+        font-size: 2.25rem;
+    }
+}
+
+/* Inline text link */
+.text-link {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgba(252, 163, 17, 0.4);
+    text-underline-offset: 3px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.text-link:hover {
+    color: #FFFFFF;
+    text-decoration-color: #FFFFFF;
+}
+
+/*********************************************************************************************/
+/* Page transition overlay (created and animated by src/main.js) */
+
+.page-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 40; /* below the sticky header (50), so the nav and its bubble stay visible during transitions */
+    visibility: hidden; /* GSAP toggles this via autoAlpha */
+    pointer-events: none;
+}
+
+.page-transition.is-active {
+    pointer-events: auto; /* swallow clicks while the page is covered */
+}
+
+.page-transition__panel {
+    position: absolute;
+    inset: 0;
+    will-change: transform; /* position is driven entirely by GSAP (yPercent); the overlay root is hidden when idle */
+}
+
+.page-transition__panel--primary { background-color: var(--primary); }
+.page-transition__panel--slate   { background-color: var(--secondary-accent); }
+.page-transition__panel--deep    { background-color: #0B1428; }
+
+.page-transition__panel--navy {
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(50rem 30rem at 50% 50%, rgba(252, 163, 17, 0.12), transparent 70%),
+        var(--accent);
+}
+
+.page-transition__label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0 1.5rem;
+}
+
+.page-transition__eyebrow {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.page-transition__title {
+    display: flex;
+    font-size: clamp(2.75rem, 10vw, 6.5rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: #FFFFFF;
+}
+
+/* Each letter sits in a clipping box so it can rise into view from below */
+.page-transition__char {
+    display: inline-block;
+    overflow: hidden;
+    padding-bottom: 0.08em; /* room for descenders */
+}
+
+.page-transition__char > span {
+    display: inline-block;
+    will-change: transform;
+}
+
+.page-transition__line {
+    width: min(14rem, 60vw);
+    height: 3px;
+    border-radius: 9999px;
+    background: linear-gradient(to right, transparent, var(--primary), transparent);
+}
+
+/*********************************************************************************************/
+/* Respect users who prefer less motion */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+    .cta-button:hover,
+    .social-link:hover {
+        transform: none;
+    }
+}
