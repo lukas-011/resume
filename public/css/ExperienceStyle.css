@@ -262,7 +262,7 @@
 }
 
 /*********************************************************************************************/
-/* Intro: "Currently" pill, role headline and stat tiles */
+/* Intro: "Currently" pill (the stat tiles below it are shared components in site.css) */
 
 .live-pill {
     display: inline-flex;
@@ -302,85 +302,6 @@
         transform: scale(2.6);
         opacity: 0;
     }
-}
-
-.stat-caption {
-    margin: 2rem 0 0.75rem;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #94A3B8;
-}
-
-.stat-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
-}
-
-@media (min-width: 1280px) {
-    .stat-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-}
-
-.stat-tile {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    padding: 1.1rem 1.1rem 1.2rem;
-    overflow: hidden;
-    border-radius: 1.1rem;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background:
-        linear-gradient(160deg, rgba(252, 163, 17, 0.12), transparent 55%),
-        rgba(255, 255, 255, 0.03);
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-/* orange accent bar that grows on hover */
-.stat-tile::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    height: 3px;
-    width: 30%;
-    background: linear-gradient(to right, var(--primary), transparent);
-    transition: width 0.35s ease;
-}
-
-.stat-tile:hover {
-    transform: translateY(-4px);
-    border-color: rgba(252, 163, 17, 0.45);
-    box-shadow: 0 16px 32px -16px rgba(252, 163, 17, 0.35);
-}
-
-.stat-tile:hover::after {
-    width: 100%;
-}
-
-.stat-value {
-    font-size: clamp(1.6rem, 3.2vw, 2.25rem);
-    font-weight: 900;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: var(--primary);
-    font-variant-numeric: tabular-nums; /* digits don't jitter while counting up */
-}
-
-.stat-unit {
-    margin-left: 0.18em;
-    font-size: 0.6em;
-    font-weight: 800;
-}
-
-.stat-label {
-    font-size: 0.85rem;
-    line-height: 1.35;
-    color: #CBD5E1;
 }
 
 /*********************************************************************************************/
@@ -627,7 +548,6 @@
 
 @media (prefers-reduced-motion: reduce) {
     .membership:hover,
-    .stat-tile:hover,
     .tag:hover,
     .panel:hover .entry-media {
         transform: none;

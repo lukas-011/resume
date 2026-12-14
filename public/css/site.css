@@ -323,6 +323,165 @@ body > header { /* the site header only, not <header> elements inside page conte
 }
 
 /*********************************************************************************************/
+/* Shared marketing components (used by the homepage and the Solutions/Experience pages) */
+
+/* Small pill label above a headline, e.g. "Serving the Ohio Valley & Pittsburgh" */
+.eyebrow-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.9rem 0.35rem 0.7rem;
+    border-radius: 9999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--primary);
+    background-color: rgba(252, 163, 17, 0.1);
+    border: 1px solid rgba(252, 163, 17, 0.35);
+}
+
+/* Service card (whole card can be a link); pairs with .panel for the cursor spotlight */
+.solution-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.75rem;
+    transition: transform 0.25s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.solution-card:hover {
+    transform: translateY(-4px);
+}
+
+.solution-card:hover .solution-card__icon {
+    transform: rotate(-8deg) scale(1.08);
+}
+
+.solution-card__icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.9rem;
+    color: var(--accent);
+    background: linear-gradient(145deg, #FFC24D, var(--primary));
+    box-shadow: 0 8px 20px -8px rgba(252, 163, 17, 0.6);
+    transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+
+.solution-card__icon svg {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.solution-card__title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #FFFFFF;
+}
+
+.solution-card__text {
+    line-height: 1.65;
+    color: #CBD5E1;
+}
+
+/* Closing call-to-action banner */
+.cta-banner {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem 1.5rem;
+    border-radius: 1.75rem;
+    text-align: center;
+    border: 1px solid rgba(252, 163, 17, 0.3);
+    background:
+        radial-gradient(40rem 20rem at 50% 0%, rgba(252, 163, 17, 0.2), transparent 70%),
+        linear-gradient(160deg, rgba(61, 74, 115, 0.6), rgba(20, 33, 61, 0.9));
+}
+
+/* Stat tiles with count-up numbers (src/reveal.js animates [data-count]) */
+.stat-caption {
+    margin: 2rem 0 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #94A3B8;
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+@media (min-width: 1280px) {
+    .stat-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.stat-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.1rem 1.1rem 1.2rem;
+    overflow: hidden;
+    border-radius: 1.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background:
+        linear-gradient(160deg, rgba(252, 163, 17, 0.12), transparent 55%),
+        rgba(255, 255, 255, 0.03);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stat-tile::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 30%;
+    background: linear-gradient(to right, var(--primary), transparent);
+    transition: width 0.35s ease;
+}
+
+.stat-tile:hover {
+    transform: translateY(-4px);
+    border-color: rgba(252, 163, 17, 0.45);
+    box-shadow: 0 16px 32px -16px rgba(252, 163, 17, 0.35);
+}
+
+.stat-tile:hover::after {
+    width: 100%;
+}
+
+.stat-value {
+    font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums; /* digits don't jitter while counting up */
+}
+
+.stat-unit {
+    margin-left: 0.18em;
+    font-size: 0.6em;
+    font-weight: 800;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    line-height: 1.35;
+    color: #CBD5E1;
+}
+
+/*********************************************************************************************/
 /* Page transition overlay (created and animated by src/main.js) */
 
 .page-transition {
@@ -415,7 +574,10 @@ body > header { /* the site header only, not <header> elements inside page conte
     }
 
     .cta-button:hover,
-    .social-link:hover {
+    .social-link:hover,
+    .solution-card:hover,
+    .solution-card:hover .solution-card__icon,
+    .stat-tile:hover {
         transform: none;
     }
 }

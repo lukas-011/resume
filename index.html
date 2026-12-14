@@ -5,7 +5,7 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <title>Lukas McCain - Home</title>
     <meta name="description"
-          content="Lukas McCain, Database Administrator at Duquesne University. Committed to creating user-friendly software that solves real-world problems."/>
+          content="Database, data, and cloud solutions for businesses in the Ohio Valley and Pittsburgh region from Lukas McCain, Database Administrator."/>
     <meta name="theme-color" content="#14213D"/>
     <link href="/css/site.css" rel="stylesheet"/>
     <link id="page-stylesheet" href="/css/HomepageStyle.css" rel="stylesheet"/>
@@ -40,22 +40,33 @@
                 </div>
             </div>
 
-            <h1 class="mt-8 text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <span class="eyebrow-pill mt-8">
+                <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/>
+                    <circle cx="12" cy="10" r="2.5"/>
+                </svg>
+                Serving the Ohio Valley &amp; Pittsburgh
+            </span>
+
+            <h1 class="mt-5 text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
                 Let's Build Something
                 <span class="text-[color:var(--primary)]">Extraordinary</span>
                 Together.
             </h1>
 
+            <!-- TODO: draft business pitch, rewrite in your own words -->
             <p class="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                Passionate about building efficient, scalable software, I am actively seeking new opportunities in
-                software engineering. Feel free to connect with me — I’m always open to discussing new challenges and
-                opportunities!
+                I help local businesses keep their data safe, fast and useful, bringing the same database and
+                infrastructure experience I use in enterprise environments to companies right here in the region.
             </p>
 
             <div class="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:gap-4">
-                <a class="cta-button cta-button--primary" href="/ContactPage.html">Contact Me</a>
-                <a class="cta-button cta-button--secondary" href="/ExperiencePage.html">Learn More</a>
+                <a class="cta-button cta-button--primary" href="/SolutionsPage.html">Explore Solutions</a>
+                <a class="cta-button cta-button--secondary" href="/ContactPage.html">Get in Touch</a>
             </div>
+
+            <a class="text-link mt-5 text-sm" href="/ExperiencePage.html">Or view my experience &rarr;</a>
 
             <ul class="social-links mt-8 flex items-center gap-3" aria-label="Social media">
                 <li>
@@ -97,6 +108,112 @@
                 “Committed to creating user-friendly software that solves real-world problems.”
             </figcaption>
         </figure>
+    </section>
+
+    <!-- Solutions teaser: points business owners to the Solutions page.
+         TODO: keep these four in sync with the services on SolutionsPage.html -->
+    <section class="mx-auto max-w-6xl px-5 pb-20 sm:px-8" aria-labelledby="home-solutions-heading" data-reveal>
+        <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+                <p class="eyebrow-label">For businesses</p>
+                <h2 id="home-solutions-heading" class="mt-2 text-3xl font-black tracking-tight text-white sm:text-4xl">
+                    Solutions for Your Business
+                </h2>
+            </div>
+            <a class="text-link shrink-0" href="/SolutionsPage.html">See all solutions &rarr;</a>
+        </div>
+
+        <ul class="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+            <li data-reveal-item>
+                <a class="solution-card solution-card--link panel h-full" href="/SolutionsPage.html">
+                    <span class="solution-card__icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+                    </span>
+                    <h3 class="solution-card__title">Database Health &amp; Administration</h3>
+                    <p class="solution-card__text">Fast, secure, backed-up databases you don't have to think about.</p>
+                    <span class="solution-card__more" aria-hidden="true">Learn more &rarr;</span>
+                </a>
+            </li>
+            <li data-reveal-item>
+                <a class="solution-card solution-card--link panel h-full" href="/SolutionsPage.html">
+                    <span class="solution-card__icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>
+                    </span>
+                    <h3 class="solution-card__title">Data Pipelines &amp; Reporting</h3>
+                    <p class="solution-card__text">Your data in one place, turned into dashboards and reports.</p>
+                    <span class="solution-card__more" aria-hidden="true">Learn more &rarr;</span>
+                </a>
+            </li>
+            <li data-reveal-item>
+                <a class="solution-card solution-card--link panel h-full" href="/SolutionsPage.html">
+                    <span class="solution-card__icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7z"/></svg>
+                    </span>
+                    <h3 class="solution-card__title">Cloud Setup &amp; Migration</h3>
+                    <p class="solution-card__text">Move to the cloud, or tune your AWS setup for cost and reliability.</p>
+                    <span class="solution-card__more" aria-hidden="true">Learn more &rarr;</span>
+                </a>
+            </li>
+            <li data-reveal-item>
+                <a class="solution-card solution-card--link panel h-full" href="/SolutionsPage.html">
+                    <span class="solution-card__icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+                    </span>
+                    <h3 class="solution-card__title">Monitoring &amp; Automation</h3>
+                    <p class="solution-card__text">Catch problems early and automate the repetitive work.</p>
+                    <span class="solution-card__more" aria-hidden="true">Learn more &rarr;</span>
+                </a>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Credibility: enterprise experience behind the local service (numbers from PNC, see the Experience page) -->
+    <section class="mx-auto max-w-6xl px-5 pb-20 sm:px-8" aria-labelledby="proof-heading" data-reveal>
+        <div class="proof-band panel grid gap-8 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:items-center">
+            <div>
+                <p class="eyebrow-label">Why work with me</p>
+                <h2 id="proof-heading" class="mt-2 text-2xl font-black tracking-tight text-white sm:text-3xl">
+                    Enterprise experience, local focus
+                </h2>
+                <!-- TODO: adjust this sentence if you want to say more about your background -->
+                <p class="mt-3 leading-relaxed text-slate-300">
+                    The same skills I've used supporting mission-critical systems at a major bank, applied to your
+                    business.
+                </p>
+                <div class="mt-5 flex flex-wrap items-center gap-3">
+                    <span class="cert-chip">
+                        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20 6 9 17l-5-5"/>
+                        </svg>
+                        AWS Certified Solutions Architect – Associate
+                    </span>
+                    <a class="text-link text-sm" href="/ExperiencePage.html">View my experience &rarr;</a>
+                </div>
+            </div>
+
+            <div>
+                <p class="stat-caption !mt-0">Highlights from PNC</p>
+                <ul class="stat-grid stat-grid--three">
+                    <li class="stat-tile">
+                        <span class="stat-value"><span data-count="1800">1,800</span><span class="stat-unit">+</span></span>
+                        <span class="stat-label">Oracle database instances supported</span>
+                    </li>
+                    <li class="stat-tile">
+                        <span class="stat-value"><span data-count="9.66" data-decimals="2">9.66</span><span class="stat-unit">%</span></span>
+                        <span class="stat-label">SLA compliance improvement</span>
+                    </li>
+                    <li class="stat-tile">
+                        <span class="stat-value"><span data-count="1.29" data-decimals="2">1.29</span><span class="stat-unit">min</span></span>
+                        <span class="stat-label">average incident response</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
     </section>
 
     <!-- Key Skills: grouped by discipline (from the resume's Technical Skills), tools listed as chips -->
@@ -153,6 +270,23 @@
                 <ul class="skill-domain__chips" aria-label="Automation &amp; Programming tools"><li class="skill-chip">Python</li><li class="skill-chip">Bash</li><li class="skill-chip">C#</li></ul>
             </li>
         </ul>
+    </section>
+
+    <!-- Closing call to action -->
+    <section class="mx-auto max-w-6xl px-5 pb-24 sm:px-8" data-reveal>
+        <div class="cta-banner" role="region" aria-labelledby="home-cta-heading">
+            <h2 id="home-cta-heading" class="text-3xl font-black tracking-tight text-white sm:text-4xl">
+                Ready to put your data to work?
+            </h2>
+            <!-- TODO: tweak the call to action -->
+            <p class="mt-3 max-w-xl text-slate-300">
+                Tell me about your business and I'll tell you how I can help.
+            </p>
+            <div class="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:gap-4">
+                <a class="cta-button cta-button--primary" href="/SolutionsPage.html">Explore Solutions</a>
+                <a class="cta-button cta-button--secondary" href="/ContactPage.html">Get in Touch</a>
+            </div>
+        </div>
     </section>
 </main>
 

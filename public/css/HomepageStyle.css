@@ -80,9 +80,69 @@
     border-color: var(--primary);
 }
 
+/*********************************************************************************************/
+/* Business-facing sections: solutions teaser, credibility band */
+
+/* Small uppercase label above a section title */
+.eyebrow-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+/* Whole solution card is a link to the Solutions page */
+.solution-card--link {
+    text-decoration: none;
+}
+
+.solution-card__more {
+    margin-top: auto; /* pin to the bottom so cards in a row line up */
+    padding-top: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--primary);
+    transition: transform 0.2s ease;
+}
+
+.solution-card--link:hover .solution-card__more {
+    transform: translateX(4px);
+}
+
+.proof-band {
+    background:
+        radial-gradient(40rem 20rem at 0% 0%, rgba(252, 163, 17, 0.1), transparent 70%),
+        rgba(255, 255, 255, 0.04);
+}
+
+.cert-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent);
+    background-color: var(--primary);
+}
+
+/* Three stat tiles: stacked on small phones, one row from 480px up */
+.stat-grid--three {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 480px) {
+    .stat-grid--three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .skill-domain:hover,
     .skill-domain:hover .skill-domain__icon,
+    .solution-card--link:hover .solution-card__more,
     .hero-photo:hover img {
         transform: none;
     }

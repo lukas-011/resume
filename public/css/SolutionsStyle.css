@@ -1,69 +1,5 @@
-/* Solutions-page-only styles. Shared tokens, nav, buttons, panels and section headings live in site.css. */
-
-/*********************************************************************************************/
-/* Hero */
-
-.eyebrow-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.35rem 0.9rem 0.35rem 0.7rem;
-    border-radius: 9999px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--primary);
-    background-color: rgba(252, 163, 17, 0.1);
-    border: 1px solid rgba(252, 163, 17, 0.35);
-}
-
-/*********************************************************************************************/
-/* Service cards (shared .panel gives the cursor spotlight) */
-
-.solution-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding: 1.75rem;
-    transition: transform 0.25s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.solution-card:hover {
-    transform: translateY(-4px);
-}
-
-.solution-card__icon {
-    display: grid;
-    place-items: center;
-    width: 3rem;
-    height: 3rem;
-    border-radius: 0.9rem;
-    color: var(--accent);
-    background: linear-gradient(145deg, #FFC24D, var(--primary));
-    box-shadow: 0 8px 20px -8px rgba(252, 163, 17, 0.6);
-    transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4);
-}
-
-.solution-card:hover .solution-card__icon {
-    transform: rotate(-8deg) scale(1.08);
-}
-
-.solution-card__icon svg {
-    width: 1.5rem;
-    height: 1.5rem;
-}
-
-.solution-card__title {
-    font-size: 1.2rem;
-    font-weight: 800;
-    color: #FFFFFF;
-}
-
-.solution-card__text {
-    line-height: 1.65;
-    color: #CBD5E1;
-}
+/* Solutions-page-only styles. Shared tokens, nav, buttons, panels, headings, service cards, the eyebrow pill
+ * and the call-to-action banner live in site.css. */
 
 /*********************************************************************************************/
 /* How it works: numbered steps joined by a line (horizontal from md up) */
@@ -173,30 +109,7 @@
     }
 }
 
-/*********************************************************************************************/
-/* Closing call to action */
-
-.cta-banner {
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 3rem 1.5rem;
-    border-radius: 1.75rem;
-    text-align: center;
-    border: 1px solid rgba(252, 163, 17, 0.3);
-    background:
-        radial-gradient(40rem 20rem at 50% 0%, rgba(252, 163, 17, 0.2), transparent 70%),
-        linear-gradient(160deg, rgba(61, 74, 115, 0.6), rgba(20, 33, 61, 0.9));
-}
-
 @media (prefers-reduced-motion: reduce) {
-    .solution-card:hover,
-    .solution-card:hover .solution-card__icon {
-        transform: none;
-    }
-
     .area-badge svg {
         animation: none;
     }
